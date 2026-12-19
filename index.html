@@ -4,41 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="Trading Esportivo — plataforma de análise de futebol com inteligência artificial.">
-<title>Trading Esportivo | Central de Análise</title>
+<meta name="description" content="Trading Esportivo — central de análise de futebol e eventos de partidas.">
+<title>Trading Esportivo | Scanner</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#24344d;--text:#edf3ff;--muted:#91a2bc;--green:#39d98a;--gold:#f2bd54;--blue:#68a7ff}
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--line:#24344d;--text:#edf3ff;--muted:#91a2bc;--green:#39d98a;--gold:#f2bd54;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3150 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);background:#080d18d9;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}
-.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#1b8c63,#174c46);color:#d8ffed;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.5px}
-.status{font-size:12px;color:var(--green);border:1px solid #28634d;padding:6px 10px;border-radius:30px}
-main{max-width:1280px;margin:auto;padding:34px clamp(16px,4vw,54px) 60px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:8px 0 10px;letter-spacing:-1.2px}.intro{color:var(--muted);max-width:720px;margin:0 0 26px}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.panel{background:linear-gradient(160deg,#132139,#0e1727);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
-.video{aspect-ratio:16/9;border:1px dashed #3a506e;border-radius:13px;background:radial-gradient(ellipse at center,#1b3550,#0b1422 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.video .play{font-size:34px;color:var(--green)}.video strong{display:block;margin:8px 0}.video p{font-size:12px;color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0b1422;border:1px solid var(--line);padding:13px;border-radius:12px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:23px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#17263d;color:var(--text);font-weight:700;cursor:pointer}.btn.primary{background:#16734f;border-color:#23885f}.btn:disabled{opacity:.55;cursor:not-allowed}
-.notice{margin-top:18px;padding:12px 14px;border-radius:11px;background:#302715;border:1px solid #6a5124;color:#f5d99b;font-size:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);background:#080d18e8;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#1b8c63,#174c46);font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px}
+.status{font-size:12px;color:var(--gold);border:1px solid #6a5124;padding:6px 10px;border-radius:30px}
+main{max-width:1280px;margin:auto;padding:34px clamp(16px,4vw,54px) 60px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:8px 0 10px;letter-spacing:-1.2px}.intro{color:var(--muted);max-width:760px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.panel{background:linear-gradient(160deg,#132139,#0e1727);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+.video{aspect-ratio:16/9;border:1px dashed #3a506e;border-radius:13px;background:radial-gradient(ellipse at center,#1b3550,#0b1422 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.play{font-size:34px;color:var(--green)}.video strong{display:block;margin:8px 0}.video p{font-size:12px;color:var(--muted);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#17263d;color:var(--text);font-weight:700;cursor:pointer}.btn.primary{background:#16734f;border-color:#23885f}.btn.danger{background:#48252c;border-color:#79404a}.btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{margin-top:16px;padding:12px 14px;border-radius:11px;background:#302715;border:1px solid #6a5124;color:#f5d99b;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0b1422;border:1px solid var(--line);padding:13px;border-radius:12px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:23px;font-variant-numeric:tabular-nums}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}input,select{width:100%;min-width:0;background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+.timeline{margin-top:18px}.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.timeline h3{font-size:14px;margin:0}.events{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.event{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0b1422}.minute{color:var(--green);font-weight:800;min-width:38px}.event small{display:block;color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:10px}
 .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.module{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.module .ico{font-size:21px}.module h3{font-size:14px;margin:8px 0 4px}.module p{color:var(--muted);font-size:12px;margin:0}
 footer{border-top:1px solid var(--line);padding:20px clamp(16px,4vw,54px);color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.modules{grid-template-columns:1fr 1fr}}@media(max-width:480px){.modules{grid-template-columns:1fr}.status{font-size:10px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.modules{grid-template-columns:1fr 1fr}}@media(max-width:480px){.modules{grid-template-columns:1fr}.status{font-size:10px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">⚽</div><div>TRADING ESPORTIVO<small>INTELIGÊNCIA • FUTEBOL • DADOS</small></div></div><div class="status">● AMBIENTE DE DEMONSTRAÇÃO</div></header>
+<header><div class="brand"><div class="logo">⚽</div><div>TRADING ESPORTIVO<small>INTELIGÊNCIA • FUTEBOL • DADOS</small></div></div><div class="status">● SCANNER EM CONFIGURAÇÃO</div></header>
 <main>
 <div class="eyebrow">Central de inteligência esportiva</div>
 <h1>Futebol analisado em <span style="color:var(--green)">tempo real.</span></h1>
-<p class="intro">Acompanhe partidas, organize estatísticas e prepare análises assistidas por inteligência artificial em um único ambiente.</p>
+<p class="intro">Registre eventos, acompanhe indicadores e organize a cronologia da partida. A análise automática por IA será ativada após a conexão de uma fonte real de vídeo ou dados esportivos.</p>
 <div class="grid">
-<section class="panel"><h2>Transmissão da partida</h2><p class="sub">Área de reprodução de vídeo autorizado</p><div class="video"><div><div class="play">▶</div><strong>Nenhuma transmissão conectada</strong><p>Conecte uma fonte de vídeo licenciada para iniciar a reprodução.</p></div></div><div class="actions"><button class="btn primary" disabled title="Disponível após configurar uma fonte de vídeo">Conectar transmissão</button><button class="btn" disabled>Selecionar partida</button></div></section>
-<section class="panel"><h2>Scanner inteligente</h2><p class="sub">Painel de eventos da partida</p><div class="stats"><div class="stat"><span>Chutes detectados</span><b>—</b></div><div class="stat"><span>Defesas detectadas</span><b>—</b></div><div class="stat"><span>Escanteios</span><b>—</b></div><div class="stat"><span>Cartões</span><b>—</b></div></div><div class="notice">Scanner aguardando vídeo ou feed de eventos. Nenhum dado ao vivo está sendo simulado.</div></section>
+<section class="panel"><h2>Transmissão da partida</h2><p class="sub">Reprodução somente de fontes autorizadas</p><div class="video"><div><div class="play">▶</div><strong>Nenhuma transmissão conectada</strong><p>Uma fonte licenciada ainda precisa ser configurada.</p></div></div><div class="notice">A plataforma não fornece canais ou transmissões de terceiros. O vídeo será exibido quando houver uma integração autorizada.</div></section>
+<section class="panel"><h2>Scanner de eventos</h2><p class="sub">Indicadores calculados a partir dos eventos registrados</p><div class="stats">
+<div class="stat"><span>Chutes</span><b id="shots">0</b></div><div class="stat"><span>Defesas</span><b id="saves">0</b></div><div class="stat"><span>Escanteios</span><b id="corners">0</b></div><div class="stat"><span>Cartões</span><b id="cards">0</b></div>
+</div><div class="notice">Modo de registro manual. Estes números não são detecções automáticas nem estatísticas oficiais.</div></section>
 </div>
+<section class="panel" style="margin-top:18px">
+<h2>Registrar evento da partida</h2><p class="sub">Adicione um lance para atualizar os indicadores e a linha do tempo.</p>
+<form id="eventForm" class="formgrid">
+<div class="field"><label for="match">Partida</label><input id="match" maxlength="70" placeholder="Ex.: Time A x Time B"></div>
+<div class="field"><label for="minute">Minuto</label><input id="minute" type="number" min="0" max="130" required placeholder="Ex.: 25"></div>
+<div class="field"><label for="eventType">Tipo de evento</label><select id="eventType" required><option value="shot">Chute</option><option value="save">Defesa do goleiro</option><option value="corner">Escanteio</option><option value="yellow">Cartão amarelo</option><option value="red">Cartão vermelho</option><option value="goal">Gol</option><option value="offside">Impedimento</option><option value="foul">Falta</option></select></div>
+<div class="field"><label for="team">Equipe / observação</label><input id="team" maxlength="70" placeholder="Ex.: Time A"></div>
+<div class="field full"><button class="btn primary" type="submit">＋ Registrar evento</button></div>
+</form>
+<div class="timeline"><div class="timeline-head"><h3>Histórico de eventos</h3><button class="btn danger" type="button" id="clearEvents">Limpar histórico</button></div><ul class="events" id="eventList"><li class="empty">Nenhum evento registrado nesta sessão.</li></ul></div>
+</section>
 <div class="modules">
-<article class="module"><div class="ico">🎥</div><h3>Vídeo ao vivo</h3><p>Integração futura com transmissões e fontes autorizadas.</p></article>
-<article class="module"><div class="ico">🧠</div><h3>Visão computacional</h3><p>Detecção de eventos em vídeo com modelos especializados.</p></article>
-<article class="module"><div class="ico">📊</div><h3>Estatísticas</h3><p>Indicadores, cronologia de lances e desempenho das equipes.</p></article>
+<article class="module"><div class="ico">🎥</div><h3>Vídeo ao vivo</h3><p>Preparado para receber uma fonte de transmissão licenciada.</p></article>
+<article class="module"><div class="ico">🧠</div><h3>Visão computacional</h3><p>Próxima integração: modelo de IA para analisar vídeo autorizado.</p></article>
+<article class="module"><div class="ico">📊</div><h3>Estatísticas</h3><p>Contadores e cronologia atualizados pelos eventos registrados.</p></article>
 </div>
 </main>
-<footer>Trading Esportivo · Primeira versão de interface · Dados reais dependem da conexão de provedores e fontes autorizadas.</footer>
-</body></html>
+<footer>Trading Esportivo · Scanner inicial · Eventos manuais ficam armazenados somente neste navegador.</footer>
+<script>
+(function(){
+ const storageKey='trading-esportivo-events-v1';
+ const labels={shot:'Chute',save:'Defesa do goleiro',corner:'Escanteio',yellow:'Cartão amarelo',red:'Cartão vermelho',goal:'Gol',offside:'Impedimento',foul:'Falta'};
+ let events=[];
+ try{events=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(events))events=[];}catch(e){events=[];}
+ const $=id=>document.getElementById(id);
+ function render(){
+  const counts={shots:0,saves:0,corners:0,cards:0};
+  events.forEach(e=>{if(e.type==='shot'||e.type==='goal')counts.shots++;if(e.type==='save')counts.saves++;if(e.type==='corner')counts.corners++;if(e.type==='yellow'||e.type==='red')counts.cards++;});
+  Object.keys(counts).forEach(k=>$(k).textContent=counts[k]);
+  const list=$('eventList');list.innerHTML='';
+  if(!events.length){const li=document.createElement('li');li.className='empty';li.textContent='Nenhum evento registrado nesta sessão.';list.appendChild(li);return;}
+  [...events].sort((a,b)=>b.minute-a.minute||b.createdAt-a.createdAt).forEach(e=>{
+   const li=document.createElement('li');li.className='event';
+   const min=document.createElement('span');min.className='minute';min.textContent=e.minute+"'";li.appendChild(min);
+   const body=document.createElement('div');const strong=document.createElement('strong');strong.textContent=labels[e.type]||'Evento';body.appendChild(strong);
+   const small=document.createElement('small');small.textContent=[e.match,e.team].filter(Boolean).join(' · ')||'Sem observação';body.appendChild(small);li.appendChild(body);list.appendChild(li);
+  });
+ }
+ function persist(){try{localStorage.setItem(storageKey,JSON.stringify(events));}catch(e){alert('Não foi possível salvar os eventos neste navegador.');}}
+ $('eventForm').addEventListener('submit',function(ev){
+  ev.preventDefault();const minute=Number($('minute').value);
+  if(!Number.isInteger(minute)||minute<0||minute>130){alert('Informe um minuto válido entre 0 e 130.');return;}
+  events.push({minute,type:$('eventType').value,match:$('match').value.trim(),team:$('team').value.trim(),createdAt:Date.now()});
+  persist();render();$('team').value='';$('minute').value='';
+ });
+ $('clearEvents').addEventListener('click',function(){if(!events.length)return;if(confirm('Deseja apagar todos os eventos salvos neste navegador?')){events=[];persist();render();}});
+ render();
+})();
+</script>
+</body>
+</html>
