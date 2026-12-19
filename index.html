@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Trading Esportivo — plataforma de análise de futebol com inteligência artificial.">
+<title>Trading Esportivo | Central de Análise</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#24344d;--text:#edf3ff;--muted:#91a2bc;--green:#39d98a;--gold:#f2bd54;--blue:#68a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3150 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);background:#080d18d9;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#1b8c63,#174c46);color:#d8ffed;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.5px}
+.status{font-size:12px;color:var(--green);border:1px solid #28634d;padding:6px 10px;border-radius:30px}
+main{max-width:1280px;margin:auto;padding:34px clamp(16px,4vw,54px) 60px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:8px 0 10px;letter-spacing:-1.2px}.intro{color:var(--muted);max-width:720px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.panel{background:linear-gradient(160deg,#132139,#0e1727);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+.video{aspect-ratio:16/9;border:1px dashed #3a506e;border-radius:13px;background:radial-gradient(ellipse at center,#1b3550,#0b1422 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.video .play{font-size:34px;color:var(--green)}.video strong{display:block;margin:8px 0}.video p{font-size:12px;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0b1422;border:1px solid var(--line);padding:13px;border-radius:12px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:23px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#17263d;color:var(--text);font-weight:700;cursor:pointer}.btn.primary{background:#16734f;border-color:#23885f}.btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{margin-top:18px;padding:12px 14px;border-radius:11px;background:#302715;border:1px solid #6a5124;color:#f5d99b;font-size:12px}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.module{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.module .ico{font-size:21px}.module h3{font-size:14px;margin:8px 0 4px}.module p{color:var(--muted);font-size:12px;margin:0}
+footer{border-top:1px solid var(--line);padding:20px clamp(16px,4vw,54px);color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.modules{grid-template-columns:1fr 1fr}}@media(max-width:480px){.modules{grid-template-columns:1fr}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⚽</div><div>TRADING ESPORTIVO<small>INTELIGÊNCIA • FUTEBOL • DADOS</small></div></div><div class="status">● AMBIENTE DE DEMONSTRAÇÃO</div></header>
+<main>
+<div class="eyebrow">Central de inteligência esportiva</div>
+<h1>Futebol analisado em <span style="color:var(--green)">tempo real.</span></h1>
+<p class="intro">Acompanhe partidas, organize estatísticas e prepare análises assistidas por inteligência artificial em um único ambiente.</p>
+<div class="grid">
+<section class="panel"><h2>Transmissão da partida</h2><p class="sub">Área de reprodução de vídeo autorizado</p><div class="video"><div><div class="play">▶</div><strong>Nenhuma transmissão conectada</strong><p>Conecte uma fonte de vídeo licenciada para iniciar a reprodução.</p></div></div><div class="actions"><button class="btn primary" disabled title="Disponível após configurar uma fonte de vídeo">Conectar transmissão</button><button class="btn" disabled>Selecionar partida</button></div></section>
+<section class="panel"><h2>Scanner inteligente</h2><p class="sub">Painel de eventos da partida</p><div class="stats"><div class="stat"><span>Chutes detectados</span><b>—</b></div><div class="stat"><span>Defesas detectadas</span><b>—</b></div><div class="stat"><span>Escanteios</span><b>—</b></div><div class="stat"><span>Cartões</span><b>—</b></div></div><div class="notice">Scanner aguardando vídeo ou feed de eventos. Nenhum dado ao vivo está sendo simulado.</div></section>
+</div>
+<div class="modules">
+<article class="module"><div class="ico">🎥</div><h3>Vídeo ao vivo</h3><p>Integração futura com transmissões e fontes autorizadas.</p></article>
+<article class="module"><div class="ico">🧠</div><h3>Visão computacional</h3><p>Detecção de eventos em vídeo com modelos especializados.</p></article>
+<article class="module"><div class="ico">📊</div><h3>Estatísticas</h3><p>Indicadores, cronologia de lances e desempenho das equipes.</p></article>
+</div>
+</main>
+<footer>Trading Esportivo · Primeira versão de interface · Dados reais dependem da conexão de provedores e fontes autorizadas.</footer>
+</body></html>
